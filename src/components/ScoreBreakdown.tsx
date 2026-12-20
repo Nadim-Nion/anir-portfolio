@@ -8,9 +8,9 @@ export function ScoreBreakdown() {
         <article
           key={test.id}
           className="flex flex-col rounded-3xl border
-            border-[var(--line)] bg-[var(--card)]
+            border-(--line) bg-(--card)
             p-5 sm:p-7 transition-all duration-300
-            hover:border-[var(--green)] hover:shadow-lg"
+            hover:border-(--green) hover:shadow-lg"
         >
           {/* Examination header */}
           <div className="flex items-center gap-3">
@@ -53,11 +53,11 @@ export function ScoreBreakdown() {
                 <dd
                   aria-hidden="true"
                   className="col-span-2 h-2 overflow-hidden
-                    rounded-full bg-[var(--tint)]"
+                    rounded-full bg-(--tint)"
                 >
                   <div
                     className="h-full rounded-full
-                      bg-[var(--green)]
+                      bg-(--green)
                       transition-all duration-700"
                     style={{
                       width: `${(Number(value) / max) * 100}%`,
@@ -69,7 +69,7 @@ export function ScoreBreakdown() {
           </dl>
 
           {/* Examination date */}
-          <small className="mt-6 border-t border-[var(--line)] pt-4">
+          <small className="mt-6 border-t border-(--line) pt-4">
             Test Date: {test.date}
           </small>
         </article>
