@@ -9,6 +9,7 @@ import { Certificates } from "./components/Certificates";
 import { Contact } from "./components/Contact";
 import { Preview } from "./components/Preview";
 import { useState } from "react";
+import { ProfessionalHighlights } from "./components/ProfessionalHighlights";
 export default function App() {
   const [index, set] = useState<number | null>(null);
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Hero preview={() => set(-1)} />
         <Highlights />
         <Experience />
+        <ProfessionalHighlights />
         <Projects />
         <Skills />
         <Education />
