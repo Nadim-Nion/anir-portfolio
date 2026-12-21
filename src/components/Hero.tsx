@@ -7,7 +7,7 @@ export function Hero({ preview }: { preview: () => void }) {
         <Landscape />
         <img
           className="portrait"
-          src="anir-chanda.jpg"
+          src="images/Anir.webp" // anir-chanda.jpg
           alt="Anir Chanda"
           width="480"
           height="480"
