@@ -26,7 +26,7 @@ export function ProfessionalHighlights() {
         {photos.map((photo, i) => (
           <article
             key={photo.file}
-            className="overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--card)]"
+            className="overflow-hidden rounded-3xl border border-(--line) bg-(--card)"
           >
             <button
               type="button"
@@ -42,7 +42,7 @@ export function ProfessionalHighlights() {
                 src={base + photo.file}
                 alt={photo.alt}
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-top motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                className="aspect-4/3 w-full object-cover object-top motion-safe:transition-transform motion-safe:group-hover:scale-105"
               />
               <Expand className="absolute bottom-3 right-3 rounded-md bg-black/65 text-white ring-4 ring-black/65" />
             </button>
