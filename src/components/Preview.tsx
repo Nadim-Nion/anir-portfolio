@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { certificates } from "../data/profile";
 import {
-  X,
+  ChevronLeft,
+  ChevronRight,
   Download,
   Minus,
   Plus,
-  ChevronLeft,
-  ChevronRight,
+  X,
 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { certificates } from "../data/profile";
 export function Preview({
   index,
   close,
@@ -52,12 +52,23 @@ export function Preview({
           </button>
         </div>
         <div key={file} className="overflow-auto flex-1 bg-black/10">
-          <img
-            src={file + (cv ? ".png" : ".webp")}
-            alt={title}
-            className="mx-auto object-contain max-w-none"
-            style={{ width: zoom * 100 + "%", height: zoom * 100 + "%" }}
-          />
+          {cv ? (
+            <iframe
+              src={`${import.meta.env.BASE_URL}Anir-Chanda.pdf#toolbar=0`}
+              title={title}
+              className="h-full w-full border-0"
+            />
+          ) : (
+            <img
+              src={`${import.meta.env.BASE_URL}${file}.webp`}
+              alt={title}
+              className="mx-auto object-contain max-w-none"
+              style={{
+                width: `${zoom * 100}%`,
+                height: `${zoom * 100}%`,
+              }}
+            />
+          )}
         </div>
         <div className="flex items-center justify-center gap-2 py-3">
           {!cv && (
@@ -99,7 +110,7 @@ export function Preview({
             download
             className="btn"
             aria-label="Download"
-            href={file + (cv ? ".pdf" : ".webp")}
+            href={`${import.meta.env.BASE_URL}${file}${cv ? ".pdf" : ".webp"}`}
           >
             <Download />
             {cv ? "PDF" : ""}
